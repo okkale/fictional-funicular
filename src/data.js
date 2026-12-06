@@ -11,8 +11,8 @@ export const profile = {
 
 // Only facts from the published paper, the projects and the live ERP.
 export const metrics = [
-  { value: 1, suffix: "", label: "Published paper, first author: explainable pneumonia detection" },
-  { value: 4, suffix: "", label: "AI projects built, from X-rays to speech to recommendations" },
+  { value: 1, suffix: "", label: "Published IEEE paper, first author: explainable pneumonia detection" },
+  { value: 10, suffix: "x", label: "LLM error reduction in GVR hallucination-mitigation research" },
   { text: "Live", label: "TriHub ERP, in production with AI agents" },
   { value: 3000, suffix: "+", label: "Student records run through CRM pipelines" },
   { value: 94.6, decimals: 1, suffix: "%", label: "Accuracy, academic risk prediction project" },
@@ -70,19 +70,38 @@ export const erpStack = [
 
 export const projects = [
   {
+    title: "GVR: AI Fact-Checking & Hallucination Reduction",
+    kind: "AI Reliability · Fact-Checking",
+    status: "Research manuscript",
+    body: "Built a fast confidence gate and live source-checking pipeline (verifying AI claims against Wikipedia and academic research via OpenAlex, ArXiv, and Crossref) that cuts wrong answers 10x (from 46.67% down to 4.67%) and lifts accuracy +10.66 pp on a single consumer GPU (Qwen3-8B), while catching 87.4% of errors early and saving 37.2% verification compute across 7,549 test queries.",
+    stack: ["Qwen3-8B", "Confidence Gate", "Source Verification", "Wikipedia / OpenAlex / ArXiv", "Python"],
+    visual: { type: "route" },
+    results: [
+      ["10.0x", "Fewer errors"],
+      ["87.4%", "Errors caught"],
+      ["37.2%", "Cost saved"],
+    ],
+    scan: {
+      input: "7,549 open-domain questions on a single consumer GPU",
+      model: "Confidence gate + live Wikipedia & research verification",
+      output: "10x fewer wrong answers (4.67% error rate; +10.66 pp accuracy)",
+    },
+    href: null,
+  },
+  {
     title: "Academic risk prediction",
     kind: "Time series · Transformers",
     status: "Paper in progress",
     team: "With T. Shinde",
-    body: "An attention-based temporal transformer that flags at-risk students from weekly learning activity, ahead of logistic regression, random forest, LSTM and GRU baselines.",
+    body: "Early-warning AI model trained on 32,593 students and >10M weekly study logs (OULAD) that flags at-risk students at 94.6% accuracy (0.93 ROC-AUC), beating traditional ML and sequence models while pinpointing Weeks 6–8 as the critical intervention window.",
     stack: ["Transformers", "Attention", "LSTM / GRU baselines", "OULAD"],
     visual: { type: "attention", peakWeeks: [6, 7, 8], weeks: 12 },
     results: [
       ["94.6%", "Accuracy"],
       ["0.93", "ROC-AUC"],
-      ["32,000+", "Students"],
+      ["32,593", "Students"],
     ],
-    scan: { input: "Weekly learning activity of 32,000+ students (OULAD)", model: "Temporal transformer with attention", output: "An at-risk flag, plus the weeks that mattered most (6 to 8)" },
+    scan: { input: "Weekly learning activity of 32,593 students (OULAD)", model: "Temporal transformer with attention", output: "An at-risk flag, plus the weeks that mattered most (6 to 8)" },
     href: null,
   },
   {
@@ -144,30 +163,36 @@ export const experience = [
     role: "B.E. Computer Science (Artificial Intelligence)",
     org: "Nutan College of Engineering & Research, Pune",
     period: "2023 - 2027",
-    points: ["Published research paper in explainable computer vision (first author)", "Organised a national-level hackathon", "Core member, Codement Community: led 5+ SkillBoards", "Founding president, Tech Talk Friday podcast"],
+    points: ["Published research paper in explainable computer vision (first author)", "Organised a national-level hackathon", "Core member, Codement Community: led 5+ SkillBoards", "Committee president & host, Tech Talk Friday podcast"],
   },
   {
-    role: "Co-Founder & CMO",
+    role: "AI Engineering Lead",
     org: "Triverse Solutions",
     period: "Jul 2025 - Present",
-    points: ["Product and go-to-market for SaaS and ERP products", "Client onboarding and delivery"],
+    points: [
+      "Shipped multi-tenant college SaaS modules (TriHub ERP) across 7 institutional workflows (Admissions to Alumni) with NestJS, Next.js, Prisma, PostgreSQL, Socket.IO, Redis, and CO-PO/OBE mapping",
+      "Implemented RBAC and embedded LLM workflow agents across tenant-scoped client deployments",
+    ],
   },
   {
-    role: "Founder",
+    role: "CRM & Automation Engineer",
     org: "VOK Partners",
     period: "Jan 2025 - Present",
-    points: ["Built the company website, lead capture and CRM automation"],
+    points: [
+      "Cut manual marketing and operational effort by ~40% by automating web lead capture, CRM pipelines, and content scheduling",
+    ],
   },
   {
     role: "Digital Marketing Intern & CRM Manager",
     org: "NMIET, Pune",
     period: "May 2025 - Sep 2025",
-    points: ["CRM workflows and reporting for 3000+ student records"],
+    points: ["Managed CRM workflows, lead capture, and reporting across 3,000+ student records"],
   },
 ];
 
 // Where a skill was used. Each proof chip links to the section that shows it.
 const PROOF = {
+  gvr: { label: "GVR LLM reliability", target: "#projects" },
   xai: { label: "Pneumonia XAI paper", target: "#projects" },
   temporal: { label: "Academic risk project", target: "#projects" },
   speech: { label: "Speech to summary", target: "#projects" },
@@ -218,8 +243,9 @@ export const expertise = [
   {
     id: "agents",
     name: "AI systems & agents",
-    blurb: "LLM agents and automation inside software people use every day.",
+    blurb: "AI fact-checking, workflow agents, and automation inside production software.",
     skills: [
+      { name: "AI reliability & source verification", note: "Confidence gate + live fact-checking cutting wrong answers 10x", proof: [PROOF.gvr] },
       { name: "LLM agents in workflows", proof: [PROOF.erp] },
       { name: "ERP product", note: "Students, staff and operations", proof: [PROOF.erp] },
       { name: "CRM automation", note: "3000+ student records", proof: [PROOF.crm] },
@@ -228,14 +254,13 @@ export const expertise = [
   },
   {
     id: "eng",
-    name: "Engineering",
-    blurb: "The stack that carries a model from notebook to production.",
+    name: "Engineering & Tooling",
+    blurb: "Production software engineering and deployment tools behind live AI products.",
     skills: [
-      { name: "Python", proof: [PROOF.xai, PROOF.temporal, PROOF.speech] },
-      { name: "REST APIs", proof: [PROOF.yaatra] },
-      { name: "Deploy on Railway", proof: [PROOF.erp] },
+      { name: "Python", proof: [PROOF.gvr, PROOF.xai, PROOF.temporal, PROOF.speech] },
+      { name: "AI workflows & RAG pipelines", proof: [PROOF.erp, PROOF.yaatra] },
+      { name: "Deploy on Railway & Docker", proof: [PROOF.erp] },
       { name: "Web builds & inquiry flows", proof: [PROOF.vok] },
-      { name: "Flask · SQLAlchemy · PostgreSQL · MongoDB · TypeScript", proof: [] },
     ],
   },
 ];

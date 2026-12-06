@@ -27,14 +27,21 @@ const INTENTS = [
   {
     test: /transformer|academic|student risk|oulad|attention|time series|temporal|at-risk/,
     run: () => ({
-      text: "That's his academic risk project, built with T. Shinde. A temporal transformer reads weekly learning activity and flags students who are at risk, with 94.6% accuracy and 0.93 ROC-AUC across 32,000+ students. The paper for it is still in progress.",
+      text: "That's his academic risk project, built with T. Shinde. A temporal transformer reads weekly learning activity across 32,593 OULAD students and flags at-risk students with 94.6% accuracy, 0.93 ROC-AUC, and 0.81 F1. The paper for it is still in progress.",
+      action: { type: "scroll", target: "#projects" },
+    }),
+  },
+  {
+    test: /hallucination|gvr|qwen|probe|verify|mitigat|fact-check|triviaqa|nq-open/,
+    run: () => ({
+      text: "GVR is Omkar's AI reliability pipeline for Qwen3-8B: an internal confidence gate routes uncertain answers to live Wikipedia and research fact-checking, cutting wrong answers 10x from 46.67% to 4.67% while saving 37.2% compute.",
       action: { type: "scroll", target: "#projects" },
     }),
   },
   {
     test: /research|paper|publication|publish/,
     run: () => ({
-      text: "He has one published paper, as first author, on explainable pneumonia detection with CNNs, Grad-CAM, LIME and SHAP. A second one, on academic risk prediction, is still in progress. Both are in Projects.",
+      text: "He has one published paper, as first author, on explainable pneumonia detection with CNNs, Grad-CAM, LIME and SHAP, plus manuscripts in progress on OULAD academic risk prediction and GVR hallucination mitigation.",
       action: { type: "scroll", target: "#projects" },
     }),
   },
@@ -48,7 +55,7 @@ const INTENTS = [
   {
     test: /project|built|build|speech|audio|summar|yaatra|travel|portfolio/,
     run: () => ({
-      text: "Four AI projects: the published pneumonia XAI paper, academic risk prediction with a temporal transformer, a long-form speech to summary pipeline, and YaatraSarthi, an AI travel recommender.",
+      text: "Key AI projects include GVR hallucination mitigation (10x error reduction), first-author IEEE pneumonia detection, OULAD academic risk prediction (94.6% accuracy), speech-to-summary pipelines, and YaatraSarthi.",
       action: { type: "scroll", target: "#projects" },
     }),
   },
@@ -60,9 +67,9 @@ const INTENTS = [
     }),
   },
   {
-    test: /experience|work|founder|startup|education|college|degree/,
+    test: /experience|work|triverse|vok|education|college|degree/,
     run: () => ({
-      text: "He's in the final year of a B.E. in Computer Science with AI, graduating in 2027. He's also co-founder and CMO at Triverse Solutions, founder of VOK Partners, and he organised a national-level hackathon.",
+      text: "He's completing a B.E. in Computer Science with AI (2023 to 2027), leads AI Engineering at Triverse Solutions building TriHub ERP, builds CRM automation at VOK Partners, and organised a national-level hackathon.",
       action: { type: "scroll", target: "#experience" },
     }),
   },
@@ -98,7 +105,7 @@ const INTENTS = [
   {
     test: /oulad|peak week|critical week|weeks 6 to 8/,
     run: () => ({
-      text: "The academic risk model trained on OULAD data across 32,000+ students. The attention weights showed weeks 6 to 8 are the critical window to flag at-risk students.",
+      text: "The academic risk model trained on OULAD data across 32,593 students and over 10M VLE logs. The attention weights showed weeks 6 to 8 are the critical window to flag at-risk students.",
       action: { type: "scroll", target: "#projects" },
     }),
   },
@@ -111,7 +118,7 @@ const INTENTS = [
   {
     test: /\b(metric|number|highlight|achievement)s?\b/,
     run: () => ({
-      text: "The highlights: one published paper as first author, four AI projects, 94.6% accuracy on academic risk, 3000+ student records in CRM, and a live ERP.",
+      text: "The highlights: one published IEEE paper as first author, 10x LLM error reduction in GVR research, 94.6% accuracy on academic risk, 3,000+ student records in CRM, and a live TriHub ERP.",
       action: { type: "scroll", target: "#metrics" },
     }),
   },
@@ -150,7 +157,7 @@ export const TOURS = {
       target: "#metrics",
       through: "#build", // the numbers, then the whole "Models that ship" portal
       title: "Proof in numbers",
-      line: "Let's start with the highlights. One published research paper, four AI projects, a model that hits 94.6 percent accuracy on academic risk, and an ERP that real people use every day. Just below, you'll see the four kinds of work he does.",
+      line: "Let's start with the highlights. One published IEEE paper, 10x LLM error reduction in hallucination research, a model hitting 94.6 percent accuracy on academic risk, and a live ERP used every day. Just below, you'll see the four kinds of work he does.",
     },
     {
       target: "#expertise",
@@ -160,7 +167,7 @@ export const TOURS = {
     {
       target: "#projects",
       title: "Projects",
-      line: "On to the projects. Leading the pack is his published paper on explainable pneumonia detection, where he's the first author. Next up, a temporal transformer that predicts academic risk, with that paper on the way. And rounding it out, a speech summariser and a travel recommender.",
+      line: "On to the projects. Leading the pack is his published IEEE paper on explainable pneumonia detection, where he's the first author. Next is GVR, cutting LLM hallucinations 10x, followed by a temporal transformer for academic risk, a speech summariser, and a travel recommender.",
     },
     {
       target: "#lab",
@@ -169,8 +176,8 @@ export const TOURS = {
     },
     {
       target: "#experience",
-      title: "Leadership",
-      line: "Outside the classroom, he's been busy. He co-founded Triverse Solutions, started VOK Partners, and ran a national-level hackathon.",
+      title: "Engineering Experience",
+      line: "Outside the classroom, he shipped production systems as AI Engineering Lead at Triverse Solutions, automated CRM workflows at VOK Partners, and organised a national-level hackathon.",
     },
     {
       target: "#contact",
@@ -187,7 +194,7 @@ export const TOURS = {
     {
       target: "#projects",
       title: "Projects",
-      line: "First up, the published work. He put a few CNN backbones head to head on chest X-rays, then tested which explanation method is quick enough, and trustworthy enough, for real clinical use. After that, there's a temporal transformer for academic risk that outperformed LSTM and GRU baselines. Every other build here shows its input, model, and output.",
+      line: "First up, the published IEEE work comparing CNN backbones and explanation methods on chest X-rays. Then GVR, pairing an AI confidence gate with live source verification to cut LLM errors 10x, plus a temporal transformer for academic risk that beat LSTM and GRU baselines.",
     },
     {
       target: "#lab",

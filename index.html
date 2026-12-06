@@ -15,7 +15,7 @@
     content="Omkar Kale is an AI engineer and researcher in Pune, India. Specializing in explainable deep learning, computer vision, and autonomous AI agents in production." />
   <meta name="author" content="Omkar Kale" />
   <meta name="keywords"
-    content="Omkar Kale, AI Engineer Pune, Deep Learning Researcher, Explainable AI, XAI, Grad-CAM, ResNet50V2, TriHub ERP, Agentic AI, Computer Vision Engineer" />
+    content="Omkar Kale, AI Engineer Pune, Deep Learning Researcher, GVR AI Fact-Checking, Explainable AI, XAI, Grad-CAM, ResNet50V2, TriHub ERP, Agentic AI, Computer Vision Engineer" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <!-- Search: canonical address for Google indexation. -->
   <link rel="canonical" href="https://omkarkale.me/" />
@@ -119,6 +119,7 @@
             "knowsAbout": [
               "Artificial Intelligence",
               "Deep Learning",
+              "AI Reliability & Fact-Checking",
               "Explainable AI",
               "Grad-CAM",
               "LIME",
@@ -127,10 +128,11 @@
               "Convolutional Neural Networks",
               "Transformers",
               "Agentic AI",
+              "PyTorch",
               "TensorFlow",
               "Keras",
               "Python",
-              "Multi-Tenant ERP Architecture"
+              "Multi-Tenant ERP SaaS"
             ],
             "sameAs": [
               "https://www.linkedin.com/in/omkar-kale-391712298",
@@ -146,7 +148,8 @@
               "@id": "https://omkarkale.me/#person"
             },
             "datePublished": "2026",
-            "description": "Research benchmarking ResNet50V2, VGG16 and VGG19 on chest X-ray datasets with Grad-CAM, LIME and KernelSHAP explanation methods to evaluate speed vs fidelity in clinical settings.",
+            "sameAs": "https://doi.org/10.1109/CCGE67142.2026.11581828",
+            "description": "IEEE CCGE 2026 research benchmarking ResNet50V2, VGG16 and VGG19 on chest X-ray datasets with Grad-CAM, LIME and KernelSHAP explanation methods to evaluate speed vs fidelity in clinical settings.",
             "about": [
               "Explainable Artificial Intelligence",
               "Deep Learning",
@@ -154,6 +157,40 @@
               "ResNet50V2",
               "Grad-CAM",
               "KernelSHAP"
+            ]
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "@id": "https://omkarkale.me/#paper-gvr",
+            "headline": "GVR: Cost-Aware, Evidence-Grounded Hallucination Mitigation for LLMs",
+            "name": "GVR: AI Fact-Checking & Hallucination Reduction",
+            "author": {
+              "@id": "https://omkarkale.me/#person"
+            },
+            "description": "Built a fast confidence gate and live source-checking workflow on Qwen3-8B that verifies uncertain AI answers against Wikipedia and academic research papers, cutting wrong answers 10.0x (46.67% to 4.67%), catching 87.4% of errors early, and saving 37.2% checking compute across 7,549 test queries.",
+            "about": [
+              "AI Reliability",
+              "Hallucination Mitigation",
+              "Fact-Checking",
+              "Qwen3-8B",
+              "TriviaQA",
+              "NQ-Open"
+            ]
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "@id": "https://omkarkale.me/#paper-academic-risk",
+            "headline": "Temporal Transformer for Academic Risk Prediction",
+            "name": "Academic Risk Prediction",
+            "author": {
+              "@id": "https://omkarkale.me/#person"
+            },
+            "description": "Attention-based temporal transformer trained across 32,593 OULAD students (>10M VLE logs), achieving 94.6% accuracy, 0.93 ROC-AUC, and 0.81 F1 while outperforming GRU (+0.13 AUC) and LSTM (+0.15 AUC) baselines and identifying Weeks 6 to 8 as critical.",
+            "about": [
+              "Temporal Transformers",
+              "Attention",
+              "OULAD",
+              "Educational Data Mining"
             ]
           },
           {
@@ -166,7 +203,7 @@
             "author": {
               "@id": "https://omkarkale.me/#person"
             },
-            "description": "Multi-tenant college ERP for admins, HODs, faculty and students: admissions to alumni in one record, in production with AI agents inside daily workflows."
+            "description": "Multi-tenant college SaaS platform across 7 institutional workflows (Admissions to Alumni) built with NestJS, Next.js, Prisma, PostgreSQL, Socket.IO, Redis, CO-PO/OBE mapping, RBAC, and embedded LLM workflow agents."
           }
         ]
       }
@@ -210,17 +247,28 @@
           &amp; Selected Projects</h2>
         <article style="margin-top:20px">
           <h3 style="font-size:20px;color:#5a9dff">CNN Driven Pneumonia Detection using Explainable AI Methods</h3>
-          <p style="color:#a6a9af;font-size:14px;margin:4px 0">Published Paper · First Author (2026) · TensorFlow,
+          <p style="color:#a6a9af;font-size:14px;margin:4px 0">Published Paper · First Author (IEEE CCGE 2026) · TensorFlow,
             Keras, ResNet50V2, Grad-CAM, LIME, SHAP</p>
           <p style="color:#f6f6f6;line-height:1.5">Benchmarked ResNet50V2, VGG16, and VGG19 on chest X-ray datasets with
             Grad-CAM, LIME, and SHAP to establish speed vs. fidelity trade-offs for clinical AI deployment.</p>
         </article>
         <article style="margin-top:20px">
+          <h3 style="font-size:20px;color:#5a9dff">GVR: AI Fact-Checking &amp; Hallucination Reduction</h3>
+          <p style="color:#a6a9af;font-size:14px;margin:4px 0">Research Manuscript · AI Reliability &amp; Source
+            Verification · Qwen3-8B</p>
+          <p style="color:#f6f6f6;line-height:1.5">Built a fast internal confidence gate paired with live fact-checking
+            against Wikipedia and academic research databases (OpenAlex, ArXiv, Crossref) on a single consumer GPU
+            (Qwen3-8B), cutting wrong AI answers 10.0x (46.67% down to 4.67%), lifting accuracy +10.66 percentage points
+            (36.67% to 47.33%), catching 87.4% of errors early, and saving 37.2% checking compute across 7,549 test
+            questions.</p>
+        </article>
+        <article style="margin-top:20px">
           <h3 style="font-size:20px">Academic Risk Prediction</h3>
           <p style="color:#a6a9af;font-size:14px;margin:4px 0">Time Series · Transformers (Paper in progress with T.
             Shinde)</p>
-          <p style="color:#f6f6f6;line-height:1.5">Attention-based temporal transformer flagging at-risk students from
-            weekly learning activity with 94.6% accuracy across 32,000+ students (OULAD dataset).</p>
+          <p style="color:#f6f6f6;line-height:1.5">Early-warning AI model trained across 32,593 university students
+            (&gt;10M weekly study logs on OULAD) achieving 94.6% accuracy and 0.93 ROC-AUC, outperforming traditional ML
+            and sequence models while identifying Weeks 6–8 as the critical intervention window.</p>
         </article>
         <article style="margin-top:20px">
           <h3 style="font-size:20px">Long-Form Speech to Summary</h3>
@@ -242,10 +290,38 @@
         <article style="margin-top:20px">
           <h3 style="font-size:20px;color:#ff6a63"><a href="https://trihuberp.up.railway.app"
               style="color:inherit;text-decoration:none">TriHub ERP</a></h3>
-          <p style="color:#a6a9af;font-size:14px;margin:4px 0">Live Production SaaS · NestJS, Next.js, PostgreSQL,
-            Socket.IO, Redis</p>
-          <p style="color:#f6f6f6;line-height:1.5">Multi-tenant college ERP for administrators, HODs, faculty and
-            students with autonomous AI agents built directly into daily workflows.</p>
+          <p style="color:#a6a9af;font-size:14px;margin:4px 0">Live Production SaaS · NestJS, Next.js, Prisma,
+            PostgreSQL, Socket.IO, Redis</p>
+          <p style="color:#f6f6f6;line-height:1.5">Multi-tenant college SaaS platform across 7 institutional workflows
+            (Admissions to Alumni) with CO-PO/OBE mapping, RBAC, and embedded LLM workflow agents.</p>
+        </article>
+      </section>
+
+      <section style="margin-top:40px">
+        <h2 style="font-size:24px;border-bottom:1px solid rgba(137,148,180,0.22);padding-bottom:8px">Experience &amp;
+          Education</h2>
+        <article style="margin-top:16px">
+          <h3 style="font-size:18px">AI Engineering Lead · Triverse Solutions (Jul 2025 – Present)</h3>
+          <p style="color:#f6f6f6;line-height:1.5">Shipped multi-tenant college SaaS modules (TriHub ERP) across 7
+            institutional workflows (Admissions to Alumni) with NestJS, Next.js, Prisma, PostgreSQL, Socket.IO, Redis,
+            CO-PO/OBE mapping, RBAC, and embedded LLM workflow agents.</p>
+        </article>
+        <article style="margin-top:16px">
+          <h3 style="font-size:18px">CRM &amp; Automation Engineer · VOK Partners (Jan 2025 – Present)</h3>
+          <p style="color:#f6f6f6;line-height:1.5">Cut manual marketing and operational effort by ~40% by automating web
+            lead capture, CRM pipelines, and content scheduling.</p>
+        </article>
+        <article style="margin-top:16px">
+          <h3 style="font-size:18px">Digital Marketing Intern &amp; CRM Manager · NMIET, Pune (May 2025 – Sep 2025)</h3>
+          <p style="color:#f6f6f6;line-height:1.5">Managed CRM workflows, lead capture, and reporting across 3,000+
+            student records.</p>
+        </article>
+        <article style="margin-top:16px">
+          <h3 style="font-size:18px">B.E. Computer Science (Artificial Intelligence) · Nutan College of Engineering &amp;
+            Research, Pune (2023 – 2027)</h3>
+          <p style="color:#f6f6f6;line-height:1.5">First-author published research paper in explainable computer vision;
+            organised a national-level hackathon; core member, Codement Community (5+ SkillBoards); committee president
+            &amp; host, Tech Talk Friday podcast.</p>
         </article>
       </section>
 
@@ -253,10 +329,12 @@
         <h2 style="font-size:24px;border-bottom:1px solid rgba(137,148,180,0.22);padding-bottom:8px">Core Expertise
           &amp; Skills</h2>
         <p style="color:#f6f6f6;line-height:1.6">
-          <strong>Deep Learning:</strong> TensorFlow, Keras, CNNs, ResNet50V2, Transformers, Attention, LSTM, GRU.<br />
-          <strong>Explainable AI (XAI):</strong> Grad-CAM, LIME, SHAP, KernelSHAP, Speed vs. Fidelity evaluation.<br />
-          <strong>AI Systems &amp; Engineering:</strong> Autonomous LLM Agents, Multi-tenant Architecture, Python,
-          TypeScript, REST APIs, PostgreSQL.
+          <strong>Deep Learning:</strong> PyTorch, TensorFlow, Keras, CNNs, ResNet50V2, Transformers, Attention, LSTM,
+          GRU.<br />
+          <strong>LLM Systems &amp; Explainable AI (XAI):</strong> LangGraph, RAG Pipelines, AI Reliability &amp;
+          Fact-Checking, Grad-CAM, LIME, SHAP.<br />
+          <strong>Engineering &amp; Tooling:</strong> Multi-tenant SaaS Workflows, Python, AI Workflow Agents, Docker,
+          Git.
         </p>
       </section>
     </main>

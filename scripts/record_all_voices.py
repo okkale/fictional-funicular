@@ -47,6 +47,21 @@ SAY = [
     (re.compile(r"VGG(\d+)"), r"V G G \1"),
     (re.compile(r"LSTM"), "L S T M"),
     (re.compile(r"\bGRU\b"), "G R U"),
+    (re.compile(r"\bVLE\b"), "V L E"),
+    (re.compile(r"\bGVR\b"), "G V R"),
+    (re.compile(r"\bNLI\b"), "N L I"),
+    (re.compile(r"\bAUROC\b"), "A U R O C"),
+    (re.compile(r"Qwen3-8B"), "Qwen 3 8 B"),
+    (re.compile(r"\bNF4\b"), "N F 4"),
+    (re.compile(r"\bVRAM\b"), "V RAM"),
+    (re.compile(r"\bIEEE\b"), "I triple E"),
+    (re.compile(r"OpenAlex"), "Open Alex"),
+    (re.compile(r"TriviaQA"), "Trivia Q A"),
+    (re.compile(r"NQ-Open"), "N Q Open"),
+    (re.compile(r"\bRBAC\b"), "R BAC"),
+    (re.compile(r"\bOBE\b"), "O B E"),
+    (re.compile(r"(\d+(?:\.\d+)?)x\b", re.I), r"\1 times"),
+    (re.compile(r"(\d+)M\b"), r"\1 million"),
     (re.compile(r"(\d[\d,]*)\+"), r"\1 plus"),
 ]
 
@@ -78,11 +93,11 @@ def gather_lines():
 
     # Specific quick question responses:
     lines.add("The pneumonia paper was authored by Omkar Kale as first author, alongside S. Salunke, S. Shinde, P. Thomake, P. Patil and R. Patil.")
-    lines.add("The academic risk model trained on OULAD data across 32,000+ students. The attention weights showed weeks 6 to 8 are the critical window to flag at-risk students.")
+    lines.add("The academic risk model trained on OULAD data across 32,593 students and over 10M VLE logs. Attention weights showed weeks 6 to 8 are the critical window to flag at-risk students.")
     lines.add("Because he does both sides. Published research in explainable deep learning, and production engineering in NestJS and React. He knows what a model is doing, and he knows how to deploy it inside real software.")
-    lines.add("He organised a national-level hackathon, served as Joint Cultural Secretary at NMIET, and ran clubs and tech initiatives across campus.")
+    lines.add("He organised a national-level hackathon, he's a core member of the Codement Community where he led 5+ SkillBoards, and he's committee president and host of the Tech Talk Friday podcast.")
     lines.add("I'm Kyle, Knowledge Assistant for Learning and Engineering. I'm an on-device character-level transformer with about 0.8M parameters, running 100% locally in your browser with zero server calls.")
-    lines.add("The highlights: one published paper as first author, four AI projects, 94.6% accuracy on academic risk, 3000+ student records in CRM, and a live ERP.")
+    lines.add("The highlights: one published IEEE paper as first author, 10x LLM error reduction in GVR, 94.6% accuracy on academic risk, 3,000+ student records in CRM, and a live ERP.")
 
     return sorted(list(lines))
 

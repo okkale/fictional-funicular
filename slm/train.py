@@ -19,7 +19,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-torch.set_num_threads(8)
+torch.set_num_threads(4)
 
 sys.path.insert(0, str(Path(__file__).parent))
 from corpus import normalise  # noqa: E402
@@ -29,7 +29,7 @@ OUT = ROOT / "public" / "kale"
 BOS, SEP, ACT, EOS = "\x02", "\x03", "\x04", "\x00"
 
 CFG = dict(n_layer=4, n_head=4, d=128, block=352)
-STEPS, BATCH, LR, DROPOUT = 1600, 48, 3e-3, 0.1
+STEPS, BATCH, LR, DROPOUT = 1800, 48, 3e-3, 0.1
 torch.manual_seed(0)
 random.seed(0)
 
@@ -55,7 +55,9 @@ data = []
 for r in rows:
     ids = encode(seq(r))
     start = len(r["q"]) + 2  # predict from the first answer character on
-    data.append((ids, start))
+    act_len = len(r["act"]) + 2  # ACT + act + EOS
+    data.append((ids, start, act_len))
+data.sort(key=lambda item: len(item[0]))
 
 
 class Block(nn.Module):
@@ -107,16 +109,32 @@ print(f"{sum(p.numel() for p in model.parameters()) / 1e6:.2f}M parameters")
 opt = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=0.05, betas=(0.9, 0.98))
 
 
+SPAN = BATCH * 4
+BUCKETS = [data[i : i + SPAN] for i in range(0, len(data), SPAN)]
+if len(BUCKETS[-1]) < BATCH:
+    BUCKETS[-2].extend(BUCKETS.pop())
+BUCKET_WEIGHTS = [len(b) for b in BUCKETS]
+
+
 def batch():
-    picks = random.sample(data, BATCH)
-    T = max(len(ids) for ids, _ in picks)
+    # Sample from equal-density length buckets so every row gets uniform probability
+    # while keeping sequence padding minimal for faster CPU training.
+    bucket = random.choices(BUCKETS, weights=BUCKET_WEIGHTS, k=1)[0]
+    picks = random.sample(bucket, BATCH)
+    T = max(len(ids) for ids, _, _ in picks)
     x = torch.zeros(BATCH, T - 1, dtype=torch.long)
     y = torch.full((BATCH, T - 1), -100, dtype=torch.long)
-    for i, (ids, start) in enumerate(picks):
+    w = torch.zeros(BATCH, T - 1, dtype=torch.float32)
+    for i, (ids, start, act_len) in enumerate(picks):
         t = torch.tensor(ids)
-        x[i, : len(ids) - 1] = t[:-1]
-        y[i, start - 1 : len(ids) - 1] = t[start:]
-    return x, y
+        end = len(ids) - 1
+        x[i, :end] = t[:-1]
+        y[i, start - 1 : end] = t[start:]
+        w[i, start - 1 : end] = 1.0
+        # Upweight the routing decision tokens (first 6 answer chars + action suffix)
+        w[i, start - 1 : min(end, start + 5)] = 5.0
+        w[i, max(start - 1, end - act_len) : end] = 3.0
+    return x, y, w
 
 
 t0 = time.time()
@@ -124,8 +142,10 @@ for step in range(STEPS + 1):
     lr = LR * min(1, step / 100) * 0.5 * (1 + math.cos(math.pi * step / STEPS))
     for g in opt.param_groups:
         g["lr"] = lr
-    x, y = batch()
-    loss = F.cross_entropy(model(x).reshape(-1, V), y.reshape(-1), ignore_index=-100)
+    x, y, w = batch()
+    losses = F.cross_entropy(model(x).reshape(-1, V), y.reshape(-1), ignore_index=-100, reduction="none")
+    wf = w.reshape(-1)
+    loss = (losses * wf).sum() / wf.sum().clamp_min(1.0)
     opt.zero_grad()
     loss.backward()
     torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -154,6 +174,7 @@ held_out = {
     "what was the pneumonia paper about": "scroll:#projects",
     "who wrote the pneumonia paper with him": "scroll:#projects",
     "how does the student risk model work": "scroll:#projects",
+    "what is gvr": "scroll:#projects",
     "what are the critical weeks for student risk": "scroll:#projects",
     "what's trihub": "scroll:#lab",
     "who uses trihub": "scroll:#lab",

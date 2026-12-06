@@ -44,6 +44,21 @@ SAY = [
     (re.compile(r"VGG(\d+)"), r"V G G \1"),
     (re.compile(r"LSTM"), "L S T M"),
     (re.compile(r"\bGRU\b"), "G R U"),
+    (re.compile(r"\bVLE\b"), "V L E"),
+    (re.compile(r"\bGVR\b"), "G V R"),
+    (re.compile(r"\bNLI\b"), "N L I"),
+    (re.compile(r"\bAUROC\b"), "A U R O C"),
+    (re.compile(r"Qwen3-8B"), "Qwen 3 8 B"),
+    (re.compile(r"\bNF4\b"), "N F 4"),
+    (re.compile(r"\bVRAM\b"), "V RAM"),
+    (re.compile(r"\bIEEE\b"), "I triple E"),
+    (re.compile(r"OpenAlex"), "Open Alex"),
+    (re.compile(r"TriviaQA"), "Trivia Q A"),
+    (re.compile(r"NQ-Open"), "N Q Open"),
+    (re.compile(r"\bRBAC\b"), "R BAC"),
+    (re.compile(r"\bOBE\b"), "O B E"),
+    (re.compile(r"(\d+(?:\.\d+)?)x\b", re.I), r"\1 times"),
+    (re.compile(r"(\d+)M\b"), r"\1 million"),
     (re.compile(r"(\d[\d,]*)\+"), r"\1 plus"),
 ]
 
@@ -75,6 +90,10 @@ async def main():
                 print(f"Error recording {name}: {e}")
         else:
             print(f"[{i}/{len(src_manifest)}] Exists {name}")
+
+    for f in OUT.glob("*.mp3"):
+        if f.name not in manifest.values():
+            f.unlink()
 
     index_path = OUT / "index.json"
     with open(index_path, "w", encoding="utf-8") as f:

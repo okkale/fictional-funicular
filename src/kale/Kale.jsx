@@ -35,6 +35,7 @@ import { listen, supported } from "./voice";
 import { EASE } from "../components/ui";
 
 const REAL_WORLD_SUGGESTIONS = [
+  "How does GVR cut hallucinations?",
   "Who wrote the pneumonia paper?",
   "TriHub ERP stack & roles",
   "Critical weeks in risk model",

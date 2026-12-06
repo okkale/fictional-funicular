@@ -100,7 +100,7 @@ export default function Projects() {
         </SectionTitle>
         <Reveal delay={0.05}>
           <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-muted">
-            Deep learning taken from dataset to working pipeline. One is published, one paper is in progress, and every one runs.
+            Deep learning and LLM systems taken from research to working pipelines. One published paper, active manuscripts in progress, and every build runs.
           </p>
         </Reveal>
 

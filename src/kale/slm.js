@@ -129,7 +129,15 @@ export function createModel(cfg, buffer) {
 export const normalise = (q) => q.toLowerCase().replace(/’/g, "'").split(/\s+/).filter(Boolean).join(" ");
 
 // Facts the model may state as numbers. Anything else means it blended answers: reject.
-const NUMBERS = new Set(["94.6%", "94.6", "0.93", "32,000+", "32,000", "3000+", "3000", "40%", "5+", "6", "8", "2023", "2025", "2026", "2027", "0.8M", "1", "4", "5"]);
+const NUMBERS = new Set([
+  "94.6%", "94.6", "0.93", "0.81", "0.13", "0.15",
+  "32,593", "3,000+", "3,000", "3000+", "3000", "40%",
+  "5+", "6", "7", "8", "10", "10.0", "27", "5.7",
+  "0.838", "7,549", "0.755", "0.767", "37.2%", "87.4%",
+  "46.67%", "4.67%", "90.0%", "10.66", "36.67%", "47.33%", "0.941",
+  "0.47", "0.86", "5.75",
+  "2023", "2025", "2026", "2027", "0.8M", "1", "4", "5",
+]);
 const BANNED = /93%|0\.96|21,?293|two (published )?papers|co-authored paper/i;
 export const MIN_CONFIDENCE = 0.9;
 

@@ -129,7 +129,7 @@ export function Experience() {
               <span className="text-muted">Builder by habit.</span>
             </SectionTitle>
             <p className="mt-6 max-w-[40ch] leading-relaxed text-muted">
-              Alongside the degree I co-founded two ventures, which taught me to ship what people actually use.
+              Alongside the degree I engineered production SaaS, ERP, and CRM automation systems used by real teams.
             </p>
           </Reveal>
         </div>
