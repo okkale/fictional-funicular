@@ -32,9 +32,9 @@ const INTENTS = [
     }),
   },
   {
-    test: /hallucination|gvr|qwen|probe|verify|mitigat|fact-check|triviaqa|nq-open/,
+    test: /hallucination|gvr|qwen|probe|nli|verify|mitigat|triviaqa|nq-open/,
     run: () => ({
-      text: "GVR is Omkar's AI reliability pipeline for Qwen3-8B: an internal confidence gate routes uncertain answers to live Wikipedia and research fact-checking, cutting wrong answers 10x from 46.67% to 4.67% while saving 37.2% compute.",
+      text: "GVR is Omkar's hallucination-mitigation pipeline for Qwen3-8B in 5.7 GB VRAM: a layer-27 residual probe (0.838 AUROC) routes uncertain queries to NLI proposition verification against Wikipedia and OpenAlex, cutting wrong answers 10x from 46.67% to 4.67%.",
       action: { type: "scroll", target: "#projects" },
     }),
   },
@@ -194,7 +194,7 @@ export const TOURS = {
     {
       target: "#projects",
       title: "Projects",
-      line: "First up, the published IEEE work comparing CNN backbones and explanation methods on chest X-rays. Then GVR, pairing an AI confidence gate with live source verification to cut LLM errors 10x, plus a temporal transformer for academic risk that beat LSTM and GRU baselines.",
+      line: "First up, the published IEEE work comparing CNN backbones and explanation methods on chest X-rays. Then GVR, pairing a layer-27 residual probe with NLI verification to cut LLM errors 10x on 8 GB VRAM, plus a temporal transformer for academic risk that beat LSTM and GRU baselines.",
     },
     {
       target: "#lab",

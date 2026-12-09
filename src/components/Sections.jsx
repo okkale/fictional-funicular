@@ -192,7 +192,7 @@ export function Stack() {
    and on the landing, so it isn't repeated here. */
 const CONNECT = [
   [profile.linkedin, LinkedinLogo, "LinkedIn", "omkar-kale"],
-  [profile.github, GithubLogo, "GitHub", "okkale"],
+  [profile.github, GithubLogo, "Omkar Kale — GitHub", "@okkale"],
   [`mailto:${profile.email}`, EnvelopeSimple, "Email", profile.email],
 ];
 const EXPLORE = [

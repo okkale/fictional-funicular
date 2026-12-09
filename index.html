@@ -15,7 +15,7 @@
     content="Omkar Kale is an AI engineer and researcher in Pune, India. Specializing in explainable deep learning, computer vision, and autonomous AI agents in production." />
   <meta name="author" content="Omkar Kale" />
   <meta name="keywords"
-    content="Omkar Kale, AI Engineer Pune, Deep Learning Researcher, GVR AI Fact-Checking, Explainable AI, XAI, Grad-CAM, ResNet50V2, TriHub ERP, Agentic AI, Computer Vision Engineer" />
+    content="Omkar Kale, AI Engineer Pune, Deep Learning Researcher, GVR Hallucination Mitigation, Residual Probes, NLI Verification, Explainable AI, XAI, Grad-CAM, ResNet50V2, TriHub ERP, NestJS, Next.js, Prisma, Agentic AI, Computer Vision Engineer" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <!-- Search: canonical address for Google indexation. -->
   <link rel="canonical" href="https://omkarkale.me/" />
@@ -119,7 +119,9 @@
             "knowsAbout": [
               "Artificial Intelligence",
               "Deep Learning",
-              "AI Reliability & Fact-Checking",
+              "LLM Hallucination Mitigation",
+              "Residual Probes",
+              "NLI Verification",
               "Explainable AI",
               "Grad-CAM",
               "LIME",
@@ -132,7 +134,14 @@
               "TensorFlow",
               "Keras",
               "Python",
-              "Multi-Tenant ERP SaaS"
+              "NestJS",
+              "Next.js",
+              "Prisma",
+              "PostgreSQL",
+              "Socket.IO",
+              "Redis",
+              "TypeScript",
+              "Multi-Tenant ERP Architecture"
             ],
             "sameAs": [
               "https://www.linkedin.com/in/omkar-kale-391712298",
@@ -163,15 +172,15 @@
             "@type": "ScholarlyArticle",
             "@id": "https://omkarkale.me/#paper-gvr",
             "headline": "GVR: Cost-Aware, Evidence-Grounded Hallucination Mitigation for LLMs",
-            "name": "GVR: AI Fact-Checking & Hallucination Reduction",
+            "name": "GVR: Hallucination Mitigation",
             "author": {
               "@id": "https://omkarkale.me/#person"
             },
-            "description": "Built a fast confidence gate and live source-checking workflow on Qwen3-8B that verifies uncertain AI answers against Wikipedia and academic research papers, cutting wrong answers 10.0x (46.67% to 4.67%), catching 87.4% of errors early, and saving 37.2% checking compute across 7,549 test queries.",
+            "description": "Calibrated Layer-27 residual linear probe (0.838 test AUROC across 7,549 TriviaQA and NQ-Open queries) on 4-bit NF4 Qwen3-8B in 5.7 GB VRAM paired with Wikipedia/OpenAlex/ArXiv/Crossref evidence retrieval and NLI proposition repair, cutting wrong-answer hallucinations 10.0x (46.67% to 4.67%) and saving 37.2% downstream verification compute.",
             "about": [
-              "AI Reliability",
-              "Hallucination Mitigation",
-              "Fact-Checking",
+              "LLM Hallucination Mitigation",
+              "Residual Probes",
+              "NLI Verification",
               "Qwen3-8B",
               "TriviaQA",
               "NQ-Open"
@@ -236,7 +245,7 @@
         <nav aria-label="Social and professional links" style="margin:20px 0 0;font-size:15px">
           <a href="https://www.linkedin.com/in/omkar-kale-391712298" rel="me"
             style="color:#ffb648;margin:0 8px">LinkedIn</a> ·
-          <a href="https://github.com/okkale" rel="me" style="color:#ffb648;margin:0 8px">GitHub</a> ·
+          <a href="https://github.com/okkale" rel="me" style="color:#ffb648;margin:0 8px">Omkar Kale — GitHub (@okkale)</a> ·
           <a href="mailto:kaleomkar1011@gmail.com" style="color:#ffb648;margin:0 8px">Email</a> ·
           <a href="/Omkar_Kale_Resume.pdf" style="color:#ffb648;margin:0 8px">Résumé (PDF)</a>
         </nav>
@@ -247,28 +256,31 @@
           &amp; Selected Projects</h2>
         <article style="margin-top:20px">
           <h3 style="font-size:20px;color:#5a9dff">CNN Driven Pneumonia Detection using Explainable AI Methods</h3>
-          <p style="color:#a6a9af;font-size:14px;margin:4px 0">Published Paper · First Author (IEEE CCGE 2026) · TensorFlow,
+          <p style="color:#a6a9af;font-size:14px;margin:4px 0">Published Paper · First Author (IEEE CCGE 2026) ·
+            TensorFlow,
             Keras, ResNet50V2, Grad-CAM, LIME, SHAP</p>
           <p style="color:#f6f6f6;line-height:1.5">Benchmarked ResNet50V2, VGG16, and VGG19 on chest X-ray datasets with
             Grad-CAM, LIME, and SHAP to establish speed vs. fidelity trade-offs for clinical AI deployment.</p>
         </article>
         <article style="margin-top:20px">
-          <h3 style="font-size:20px;color:#5a9dff">GVR: AI Fact-Checking &amp; Hallucination Reduction</h3>
-          <p style="color:#a6a9af;font-size:14px;margin:4px 0">Research Manuscript · AI Reliability &amp; Source
-            Verification · Qwen3-8B</p>
-          <p style="color:#f6f6f6;line-height:1.5">Built a fast internal confidence gate paired with live fact-checking
-            against Wikipedia and academic research databases (OpenAlex, ArXiv, Crossref) on a single consumer GPU
-            (Qwen3-8B), cutting wrong AI answers 10.0x (46.67% down to 4.67%), lifting accuracy +10.66 percentage points
-            (36.67% to 47.33%), catching 87.4% of errors early, and saving 37.2% checking compute across 7,549 test
-            questions.</p>
+          <h3 style="font-size:20px;color:#5a9dff">GVR: Hallucination Mitigation</h3>
+          <p style="color:#a6a9af;font-size:14px;margin:4px 0">Research Manuscript · LLM Inference · Residual Probes
+            &amp;
+            NLI Verification · 4-bit NF4 Qwen3-8B</p>
+          <p style="color:#f6f6f6;line-height:1.5">Calibrated a Layer-27 residual linear probe (0.838 test AUROC across
+            7,549 TriviaQA &amp; NQ-Open queries, beating 0.755–0.767 baselines) on Qwen3-8B in 5.7 GB VRAM on an RTX
+            4060, saving 37.2% verification compute while capturing 87.4% of factual errors. Evidence-grounded NLI
+            proposition repair using Wikipedia REST API, OpenAlex/ArXiv/Crossref, and SHA-256 SQLite caching (&lt;1 ms)
+            slashes wrong-answer hallucinations 10.0x (46.67% to 4.67%; -90.0%) and lifts accuracy +10.66 pp (36.67% to
+            47.33%; Cohen's kappa = 0.941; 0.47–0.86s fast path vs. 5.75s gated path).</p>
         </article>
         <article style="margin-top:20px">
           <h3 style="font-size:20px">Academic Risk Prediction</h3>
           <p style="color:#a6a9af;font-size:14px;margin:4px 0">Time Series · Transformers (Paper in progress with T.
             Shinde)</p>
-          <p style="color:#f6f6f6;line-height:1.5">Early-warning AI model trained across 32,593 university students
-            (&gt;10M weekly study logs on OULAD) achieving 94.6% accuracy and 0.93 ROC-AUC, outperforming traditional ML
-            and sequence models while identifying Weeks 6–8 as the critical intervention window.</p>
+          <p style="color:#f6f6f6;line-height:1.5">Attention-based temporal transformer trained across 32,593 OULAD
+            students (&gt;10M VLE logs) achieving 94.6% accuracy, 0.93 ROC-AUC, and 0.81 F1, outperforming GRU (+0.13
+            AUC) and LSTM (+0.15 AUC) while pinpointing Weeks 6–8 as critical.</p>
         </article>
         <article style="margin-top:20px">
           <h3 style="font-size:20px">Long-Form Speech to Summary</h3>
@@ -317,7 +329,8 @@
             student records.</p>
         </article>
         <article style="margin-top:16px">
-          <h3 style="font-size:18px">B.E. Computer Science (Artificial Intelligence) · Nutan College of Engineering &amp;
+          <h3 style="font-size:18px">B.E. Computer Science (Artificial Intelligence) · Nutan College of Engineering
+            &amp;
             Research, Pune (2023 – 2027)</h3>
           <p style="color:#f6f6f6;line-height:1.5">First-author published research paper in explainable computer vision;
             organised a national-level hackathon; core member, Codement Community (5+ SkillBoards); committee president
@@ -331,10 +344,10 @@
         <p style="color:#f6f6f6;line-height:1.6">
           <strong>Deep Learning:</strong> PyTorch, TensorFlow, Keras, CNNs, ResNet50V2, Transformers, Attention, LSTM,
           GRU.<br />
-          <strong>LLM Systems &amp; Explainable AI (XAI):</strong> LangGraph, RAG Pipelines, AI Reliability &amp;
-          Fact-Checking, Grad-CAM, LIME, SHAP.<br />
-          <strong>Engineering &amp; Tooling:</strong> Multi-tenant SaaS Workflows, Python, AI Workflow Agents, Docker,
-          Git.
+          <strong>LLM Systems &amp; Explainable AI (XAI):</strong> Residual Probes, NLI Verification, Autonomous LLM
+          Agents, Grad-CAM, LIME, SHAP, KernelSHAP, Speed vs. Fidelity evaluation.<br />
+          <strong>Engineering &amp; Production:</strong> NestJS, Next.js, Prisma, Socket.IO, Redis, Multi-tenant SaaS
+          Architecture, Python, TypeScript, REST APIs, PostgreSQL.
         </p>
       </section>
     </main>

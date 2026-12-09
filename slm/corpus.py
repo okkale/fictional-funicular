@@ -46,10 +46,10 @@ TOPICS = [
      "The academic risk model trained on OULAD data across 32,593 students and over 10M VLE logs. Attention weights showed weeks 6 to 8 are the critical window to flag at-risk students.",
      "scroll:#projects"),
     (["gvr", "hallucination mitigation", "gvr project", "llm hallucination", "qwen3-8b", "hallucination research", "tell me about gvr", "how does gvr work", "gvr results", "wrong answer reduction"],
-     "GVR cuts Qwen3-8B wrong answers 10x, from 46.67% to 4.67%, by pairing a fast confidence check with live Wikipedia and research-paper verification, lifting accuracy to 47.33%.",
+     "GVR cuts Qwen3-8B wrong answers 10x, from 46.67% to 4.67%, in 5.7 GB VRAM. A layer-27 residual probe routes uncertain queries to Wikipedia and OpenAlex NLI repair, boosting accuracy to 47.33%.",
      "scroll:#projects"),
-    (["gvr confidence gate", "gvr probe", "compute saved in gvr", "fact check", "probe baseline", "triviaqa nq open"],
-     "GVR's confidence gate caught 87.4% of false AI answers across 7,549 TriviaQA and NQ-Open queries and saved 37.2% of checking compute.",
+    (["residual probe", "layer 27 probe", "gvr probe", "nli verification", "compute saved in gvr", "gvr auroc", "probe baseline", "triviaqa nq open"],
+     "GVR's layer-27 residual linear probe hit 0.838 test AUROC across 7,549 TriviaQA and NQ-Open queries, beating token baselines and saving 37.2% verification compute while catching 87.4% of errors.",
      "scroll:#projects"),
     (["research", "show research", "his research", "papers", "publications", "how many papers", "what research has he done", "is he a researcher", "research work", "any papers published"],
      "He has one published IEEE paper as first author on explainable pneumonia detection, plus manuscripts in progress on OULAD academic risk prediction and GVR hallucination mitigation.",
@@ -174,7 +174,6 @@ OUT_OF_SCOPE = [
     "can you hack", "play a game", "order pizza", "what is the stock market",
     "what is react", "how does gpt work", "asdfgh", "qwerty", "lorem ipsum", "xyz",
     "write a cover letter", "what is docker", "teach me c++", "who won fifa", "who is narendra modi",
-    "who won the oscars", "who won wimbledon", "who won the nba", "who won the championship",
 ]
 DECLINE = "Hmm, that one I can't help with, I only know about Omkar's work. Try asking about his research, projects, the ERP, his skills, or how to hire him."
 
@@ -186,7 +185,7 @@ EXTRA = {
     "who wrote the pneumonia paper": ["who are the researchers", "who worked on pneumonia", "who wrote it with omkar", "first author of pneumonia"],
     "academic risk prediction": ["how does the risk model work", "student performance prediction", "explain the transformer project", "predicting failing students", "early warning system for students", "the oulad project"],
     "gvr": ["what is gvr", "gvr hallucination", "explain gvr", "hallucination reduction", "how did he cut hallucinations", "qwen hallucination"],
-    "gvr confidence gate": ["how does gvr check facts", "how does source repair work", "evidence grounded checking", "wikipedia openalex verification"],
+    "residual probe": ["what is the layer 27 probe", "how does nli repair work", "evidence grounded nli", "wikipedia openalex verification"],
     "what dataset was used for academic risk": ["what data did the transformer train on", "tell me about oulad", "what are the peak weeks", "when are students at risk"],
     "research": ["what has he researched", "is he published", "does he have publications", "any research papers", "how many publications does he have"],
     "erp": ["tell me about the erp", "what's the erp", "what is the college erp", "trihub erp", "his erp project", "the live product", "what is in production"],
@@ -251,7 +250,7 @@ def build(seed=7, per_question=6):
     topics = [(qs + EXTRA.get(qs[0], []), a, act) for qs, a, act in TOPICS] + [(oos, DECLINE, "")]
     for questions, answer, action in topics:
         # Roughly balance topics: each gets about the same number of rows however many seeds it has.
-        n = max(2, round(per_question * 16 / len(questions))) if questions is not oos else 3
+        n = max(2, round(per_question * 16 / len(questions))) if questions is not oos else 2
         for q in questions:
             for k in range(n):
                 text = q if k == 0 else rng.choice(PREFIXES) + q + rng.choice(SUFFIXES)

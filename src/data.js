@@ -70,21 +70,21 @@ export const erpStack = [
 
 export const projects = [
   {
-    title: "GVR: AI Fact-Checking & Hallucination Reduction",
-    kind: "AI Reliability · Fact-Checking",
+    title: "GVR: Hallucination Mitigation",
+    kind: "LLM Inference · Residual Probes",
     status: "Research manuscript",
-    body: "Built a fast confidence gate and live source-checking pipeline (verifying AI claims against Wikipedia and academic research via OpenAlex, ArXiv, and Crossref) that cuts wrong answers 10x (from 46.67% down to 4.67%) and lifts accuracy +10.66 pp on a single consumer GPU (Qwen3-8B), while catching 87.4% of errors early and saving 37.2% verification compute across 7,549 test queries.",
-    stack: ["Qwen3-8B", "Confidence Gate", "Source Verification", "Wikipedia / OpenAlex / ArXiv", "Python"],
+    body: "Calibrated a Layer-27 residual linear probe (0.838 test AUROC across 7,549 TriviaQA & NQ-Open queries, beating 0.755–0.767 baselines) on 4-bit NF4 Qwen3-8B (5.7 GB VRAM, RTX 4060), capturing 87.4% of factual errors while saving 37.2% verification compute. Evidence-grounded NLI proposition repair via Wikipedia REST API, OpenAlex/ArXiv/Crossref & SHA-256 SQLite caching (<1 ms) cuts wrong answers 10.0x (46.67% to 4.67%) and lifts accuracy +10.66 pp (36.67% to 47.33%; κ = 0.941).",
+    stack: ["Qwen3-8B (4-bit NF4)", "Residual Probes", "NLI Verification", "Wikipedia / OpenAlex / ArXiv / Crossref", "SQLite"],
     visual: { type: "route" },
     results: [
-      ["10.0x", "Fewer errors"],
-      ["87.4%", "Errors caught"],
-      ["37.2%", "Cost saved"],
+      ["10.0x", "Error reduction"],
+      ["0.838", "Probe AUROC"],
+      ["37.2%", "Compute saved"],
     ],
     scan: {
-      input: "7,549 open-domain questions on a single consumer GPU",
-      model: "Confidence gate + live Wikipedia & research verification",
-      output: "10x fewer wrong answers (4.67% error rate; +10.66 pp accuracy)",
+      input: "TriviaQA & NQ-Open queries on 4-bit NF4 Qwen3-8B (5.7 GB VRAM)",
+      model: "Layer-27 residual risk gate + NLI proposition repair",
+      output: "4.67% wrong answers (-90.0%), 47.33% accuracy (0.47–0.86s fast vs. 5.75s gated)",
     },
     href: null,
   },
@@ -93,7 +93,7 @@ export const projects = [
     kind: "Time series · Transformers",
     status: "Paper in progress",
     team: "With T. Shinde",
-    body: "Early-warning AI model trained on 32,593 students and >10M weekly study logs (OULAD) that flags at-risk students at 94.6% accuracy (0.93 ROC-AUC), beating traditional ML and sequence models while pinpointing Weeks 6–8 as the critical intervention window.",
+    body: "Temporal transformer trained over 32,593 OULAD students (>10M VLE logs) that flags at-risk students at 94.6% accuracy, 0.93 ROC-AUC, and 0.81 F1, outperforming GRU (+0.13 AUC), LSTM (+0.15 AUC), random forest, and logistic regression while pinpointing Weeks 6–8 as critical.",
     stack: ["Transformers", "Attention", "LSTM / GRU baselines", "OULAD"],
     visual: { type: "attention", peakWeeks: [6, 7, 8], weeks: 12 },
     results: [
@@ -243,9 +243,9 @@ export const expertise = [
   {
     id: "agents",
     name: "AI systems & agents",
-    blurb: "AI fact-checking, workflow agents, and automation inside production software.",
+    blurb: "Cost-aware hallucination mitigation, LLM agents, and automation inside production software.",
     skills: [
-      { name: "AI reliability & source verification", note: "Confidence gate + live fact-checking cutting wrong answers 10x", proof: [PROOF.gvr] },
+      { name: "Residual risk probing & NLI repair", note: "Layer-27 probe (0.838 AUROC) cutting wrong answers 10x", proof: [PROOF.gvr] },
       { name: "LLM agents in workflows", proof: [PROOF.erp] },
       { name: "ERP product", note: "Students, staff and operations", proof: [PROOF.erp] },
       { name: "CRM automation", note: "3000+ student records", proof: [PROOF.crm] },
@@ -254,13 +254,14 @@ export const expertise = [
   },
   {
     id: "eng",
-    name: "Engineering & Tooling",
-    blurb: "Production software engineering and deployment tools behind live AI products.",
+    name: "Engineering",
+    blurb: "The stack that carries a model from notebook to multi-tenant production.",
     skills: [
       { name: "Python", proof: [PROOF.gvr, PROOF.xai, PROOF.temporal, PROOF.speech] },
-      { name: "AI workflows & RAG pipelines", proof: [PROOF.erp, PROOF.yaatra] },
-      { name: "Deploy on Railway & Docker", proof: [PROOF.erp] },
+      { name: "REST APIs & real-time WebSockets", proof: [PROOF.erp, PROOF.yaatra] },
+      { name: "Deploy on Railway", proof: [PROOF.erp] },
       { name: "Web builds & inquiry flows", proof: [PROOF.vok] },
+      { name: "NestJS · Next.js · Prisma · Socket.IO · Redis · Flask · PostgreSQL · MongoDB · TypeScript", proof: [] },
     ],
   },
 ];

@@ -57,7 +57,6 @@ for r in rows:
     start = len(r["q"]) + 2  # predict from the first answer character on
     act_len = len(r["act"]) + 2  # ACT + act + EOS
     data.append((ids, start, act_len))
-data.sort(key=lambda item: len(item[0]))
 
 
 class Block(nn.Module):
@@ -109,18 +108,15 @@ print(f"{sum(p.numel() for p in model.parameters()) / 1e6:.2f}M parameters")
 opt = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=0.05, betas=(0.9, 0.98))
 
 
-SPAN = BATCH * 4
-BUCKETS = [data[i : i + SPAN] for i in range(0, len(data), SPAN)]
-if len(BUCKETS[-1]) < BATCH:
-    BUCKETS[-2].extend(BUCKETS.pop())
-BUCKET_WEIGHTS = [len(b) for b in BUCKETS]
+_pool = []
 
 
 def batch():
-    # Sample from equal-density length buckets so every row gets uniform probability
-    # while keeping sequence padding minimal for faster CPU training.
-    bucket = random.choices(BUCKETS, weights=BUCKET_WEIGHTS, k=1)[0]
-    picks = random.sample(bucket, BATCH)
+    global _pool
+    if len(_pool) < BATCH:
+        _pool = list(data)
+        random.shuffle(_pool)
+    picks = [_pool.pop() for _ in range(BATCH)]
     T = max(len(ids) for ids, _, _ in picks)
     x = torch.zeros(BATCH, T - 1, dtype=torch.long)
     y = torch.full((BATCH, T - 1), -100, dtype=torch.long)
@@ -131,9 +127,9 @@ def batch():
         x[i, :end] = t[:-1]
         y[i, start - 1 : end] = t[start:]
         w[i, start - 1 : end] = 1.0
-        # Upweight the routing decision tokens (first 6 answer chars + action suffix)
-        w[i, start - 1 : min(end, start + 5)] = 5.0
-        w[i, max(start - 1, end - act_len) : end] = 3.0
+        # Upweight the routing decision tokens (first 5 answer chars + action suffix)
+        w[i, start - 1 : min(end, start + 4)] = 3.0
+        w[i, max(start - 1, end - act_len) : end] = 2.0
     return x, y, w
 
 
