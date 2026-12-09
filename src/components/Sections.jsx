@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { useReducedMotion } from "../perf";
-import { ArrowUp, ArrowUpRight, Copy, Check, EnvelopeSimple, GithubLogo, LinkedinLogo, Robot, Lightning, Browser, TreeStructure, Graph } from "@phosphor-icons/react";
+import { ArrowUp, ArrowUpRight, Copy, Check, EnvelopeSimple, GithubLogo, LinkedinLogo, XLogo, Robot, Lightning, Browser, TreeStructure, Graph } from "@phosphor-icons/react";
 import { glideTo } from "../kale/glide";
 import { runAction } from "../kale/store";
 import { experience, logos, metrics, profile, systems } from "../data";
@@ -191,9 +191,10 @@ export function Stack() {
 /* Footer: who this is, where to reach him, where to go on the page. The résumé lives in the nav
    and on the landing, so it isn't repeated here. */
 const CONNECT = [
-  [profile.linkedin, LinkedinLogo, "LinkedIn", "omkar-kale"],
-  [profile.github, GithubLogo, "Omkar Kale — GitHub", "@okkale"],
-  [`mailto:${profile.email}`, EnvelopeSimple, "Email", profile.email],
+  { href: profile.github, Icon: GithubLogo, label: "GitHub (@okkale)", handle: "@okkale", ariaLabel: "Omkar Kale on GitHub (okkale)", title: "Omkar Kale — GitHub (@okkale)" },
+  { href: profile.linkedin, Icon: LinkedinLogo, label: "LinkedIn", handle: "omkar-kale", ariaLabel: "Omkar Kale on LinkedIn", title: "Omkar Kale — LinkedIn" },
+  { href: profile.x, Icon: XLogo, label: "X (@kaleomkar1011)", handle: "@kaleomkar1011", ariaLabel: "Omkar Kale on X (kaleomkar1011)", title: "Omkar Kale — X (@kaleomkar1011)" },
+  { href: `mailto:${profile.email}`, Icon: EnvelopeSimple, label: "Email", handle: profile.email, ariaLabel: `Email ${profile.email}`, title: `Email ${profile.email}` },
 ];
 const EXPLORE = [
   ["#projects", "Projects"],
@@ -211,7 +212,7 @@ function Footer() {
             <span className="text-[15px] font-semibold tracking-[-0.02em]">{profile.name}</span>
           </div>
           <p className="mt-4 max-w-[38ch] text-sm leading-relaxed text-muted">
-            AI engineering student in Pune. Explainable deep learning research, and AI agents inside software people use.
+            Applied AI/ML Engineer and IEEE CCGE 2026 published researcher based in Pune, India, building production Deep Learning, Explainable AI, and LLM systems.
           </p>
           <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 font-mono text-xs text-muted">
             <span className="live-dot h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
@@ -221,16 +222,18 @@ function Footer() {
         <nav aria-label="Connect">
           <p className="font-mono text-xs tracking-[0.12em] text-muted">CONNECT</p>
           <ul className="mt-3 divide-y divide-line border-y border-line">
-            {CONNECT.map(([href, Icon, label, handle]) => (
+            {CONNECT.map(({ href, Icon, label, handle, ariaLabel, title }) => (
               <li key={label}>
                 <a
                   href={href}
-                  {...(href.startsWith("http") ? { target: "_blank", rel: "me noreferrer" } : {})} /* rel="me": these profiles are the same person as this site */
+                  aria-label={ariaLabel}
+                  title={title}
+                  {...(href.startsWith("http") ? { target: "_blank", rel: "me noopener noreferrer" } : {})}
                   className="group flex items-center gap-3 py-3 text-sm text-fg/90 transition-colors hover:text-fg"
                 >
                   <Icon size={18} className="shrink-0 text-muted transition-colors group-hover:text-hud" />
                   <span>{label}</span>
-                  <span className="ml-auto min-w-0 truncate font-mono text-xs text-muted">{handle}</span>
+                  <span className="ml-auto min-w-0 truncate font-mono text-xs text-muted"> {handle}</span>
                   <ArrowUpRight size={13} className="shrink-0 text-muted transition-transform group-hover:-translate-y-px group-hover:translate-x-px" />
                 </a>
               </li>

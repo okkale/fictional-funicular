@@ -160,8 +160,8 @@ export default function Landing() {
             </motion.h1>
             <motion.p {...enter(0.2)} className="on-glow mt-3 max-w-[52ch] text-base leading-relaxed text-fg md:text-lg [@media(max-height:560px)]:hidden">
               {/* Phones: one short line; the rest of the story is a scroll away. */}
-              <span className="md:hidden">AI engineering student. Explainable deep learning research, AI agents in real software.</span>
-              <span className="hidden md:inline">Final-year AI engineering student in Pune. I publish explainable deep learning research and ship AI agents inside real software.</span>
+              <span className="md:hidden">Applied AI/ML Engineer &amp; IEEE CCGE 2026 researcher in Pune building Deep Learning, XAI &amp; LLM systems.</span>
+              <span className="hidden md:inline">Applied AI/ML Engineer and IEEE CCGE 2026 published researcher based in Pune, India, building production Deep Learning, Explainable AI, and LLM systems.</span>
             </motion.p>
             <motion.ul {...enter(0.26)} className="mt-5 hidden max-w-[560px] grid-cols-3 gap-px overflow-hidden rounded-[14px] border border-white/15 bg-white/10 md:grid [@media(max-height:640px)]:hidden" aria-label="Highlights">
               {FACTS.map(([value, label]) => (

@@ -40,8 +40,8 @@ export function PublishedProject() {
           ))}
         </ol>
         {xaiPaper.href && (
-          <a href={xaiPaper.href} target="_blank" rel="noreferrer" className="mt-7 inline-flex items-center gap-2 font-medium text-accent-fg hover:underline">
-            Read the paper <ArrowUpRight size={16} weight="bold" />
+          <a href={xaiPaper.href} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 font-medium text-accent-fg hover:underline">
+            Read the IEEE CCGE 2026 paper <ArrowUpRight size={16} weight="bold" />
           </a>
         )}
       </div>

@@ -2,10 +2,11 @@
 
 export const profile = {
   name: "Omkar Kale",
-  role: "AI Engineer",
+  role: "Applied AI/ML Engineer",
   email: "kaleomkar1011@gmail.com",
   linkedin: "https://www.linkedin.com/in/omkar-kale-391712298",
   github: "https://github.com/okkale",
+  x: "https://x.com/kaleomkar1011",
   resume: "/Omkar_Kale_Resume.pdf",
 };
 
@@ -35,7 +36,7 @@ export const xaiPaper = {
     { id: "lime", label: "LIME", src: "/research/lime.jpg", note: "Superpixel boundaries the model relied on." },
     { id: "shap", label: "SHAP", src: "/research/shap.jpg", note: "Region attributions. Most faithful, slowest." },
   ],
-  href: null, // TODO: DOI or publisher link
+  href: "https://doi.org/10.1109/CCGE67142.2026.11581828",
 };
 
 // TriHub ERP for the Model Lab: the student journey it runs end to end (from the TriHub client
